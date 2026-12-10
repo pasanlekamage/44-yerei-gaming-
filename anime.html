@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Pasan Gaming OFC</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Orbitron', sans-serif;
+    color: white;
+    overflow-x: hidden;
+
+    background:
+        linear-gradient(
+            rgba(2, 2, 15, .45),
+            rgba(2, 2, 15, .85)
+        ),
+        url("gojo-bg.png") center top / cover fixed no-repeat;
+
+    background-color: #050512;
+}
+
+/* =========================
+   ANIMATED PURPLE AURA
+========================= */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: -50%;
+    z-index: -2;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(150, 40, 255, .20),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 80% 30%,
+            rgba(0, 150, 255, .18),
+            transparent 35%
+        );
+
+    animation: aura 8s ease-in-out infinite alternate;
+}
+
+@keyframes aura {
+    from {
+        transform: rotate(0deg) scale(1);
+    }
+
+    to {
+        transform: rotate(12deg) scale(1.2);
+    }
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: min(1100px, 92%);
+
+    padding: 14px 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 30px;
+
+    background: rgba(10, 10, 30, .38);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+
+    box-shadow:
+        0 10px 50px rgba(0,0,0,.5),
+        inset 0 0 20px rgba(255,255,255,.03);
+
+    z-index: 100;
+}
+
+.logo {
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: 2px;
+
+    color: white;
+
+    text-shadow:
+        0 0 10px #9b4dff,
+        0 0 30px #5f00ff;
+}
+
+.logo span {
+    color: #a855ff;
+}
+
+.nav-links {
+    display: flex;
+    gap: 28px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 1px;
+
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: #bd6cff;
+    text-shadow: 0 0 15px #9c3cff;
+}
+
+.yt-nav {
+    text-decoration: none;
+    color: white;
+
+    padding: 10px 18px;
+
+    border-radius: 20px;
+
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.2);
+
+    backdrop-filter: blur(15px);
+
+    transition: .3s;
+}
+
+.yt-nav:hover {
+    background: rgba(160,60,255,.35);
+
+    box-shadow:
+        0 0 20px #8b35ff,
+        inset 0 0 20px rgba(255,255,255,.1);
+
+    transform: scale(1.05);
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 120px 20px 60px;
+
+    text-align: center;
+}
+
+.glass-card {
+
+    width: min(850px, 94%);
+
+    padding: 55px 35px;
+
+    border-radius: 35px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,.11),
+            rgba(255,255,255,.025)
+        );
+
+    border: 1px solid rgba(255,255,255,.2);
+
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+
+    box-shadow:
+
+        0 30px 100px rgba(0,0,0,.7),
+
+        inset 0 1px 1px rgba(255,255,255,.2),
+
+        0 0 70px rgba(130,40,255,.18);
+
+    animation:
+        cardFloat 5s ease-in-out infinite;
+
+    position: relative;
+    overflow: hidden;
+}
+
+@keyframes cardFloat {
+
+    0%,100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Glass shine */
+
+.glass-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 300px;
+    height: 500px;
+
+    top: -200px;
+    left: -200px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,.15),
+            transparent
+        );
+
+    transform: rotate(25deg);
+
+    animation: shine 6s infinite;
+}
+
+@keyframes shine {
+
+    0% {
+        left: -300px;
+    }
+
+    50%,100% {
+        left: 110%;
+    }
+}
+
+/* =========================
+   TEXT
+========================= */
+
+.welcome {
+
+    color: #c17cff;
+
+    font-size: 13px;
+
+    letter-spacing: 7px;
+
+    margin-bottom: 25px;
+
+    text-shadow:
+        0 0 15px #9c38ff;
+}
+
+h1 {
+
+    font-size: clamp(55px, 10vw, 115px);
+
+    line-height: .85;
+
+    font-weight: 900;
+
+    letter-spacing: -4px;
+
+    color: white;
+
+    text-shadow:
+
+        0 0 5px white,
+        0 0 20px #9d3cff,
+        0 0 50px #7020ff;
+
+    animation: titleGlow 3s infinite alternate;
+}
+
+@keyframes titleGlow {
+
+    from {
+        filter: brightness(1);
+    }
+
+    to {
+        filter: brightness(1.35);
+    }
+}
+
+.gaming {
+
+    display: block;
+
+    margin-top: 12px;
+
+    color: #9d3cff;
+
+    text-shadow:
+
+        0 0 10px #9d3cff,
+        0 0 30px #721cff,
+        0 0 70px #4b00ff;
+}
+
+.description {
+
+    margin: 30px auto;
+
+    max-width: 600px;
+
+    color: rgba(255,255,255,.7);
+
+    font-size: 14px;
+
+    line-height: 1.8;
+
+    letter-spacing: 2px;
+}
+
+/* =========================
+   YOUTUBE BUTTON
+========================= */
+
+.youtube {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 18px 35px;
+
+    color: white;
+
+    text-decoration: none;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    border-radius: 18px;
+
+    background:
+        linear-gradient(
+            100deg,
+            rgba(110,30,255,.55),
+            rgba(40,130,255,.35)
+        );
+
+    border: 1px solid rgba(255,255,255,.3);
+
+    backdrop-filter: blur(20px);
+
+    box-shadow:
+
+        0 0 20px rgba(125,40,255,.6),
+
+        inset 0 0 20px rgba(255,255,255,.1);
+
+    transition: .35s;
+
+    position: relative;
+    z-index: 2;
+}
+
+.youtube:hover {
+
+    transform:
+        translateY(-5px)
+        scale(1.05);
+
+    box-shadow:
+
+        0 0 20px #a855ff,
+        0 0 60px #7c20ff,
+        0 0 100px rgba(100,20,255,.5);
+}
+
+.youtube-icon {
+
+    width: 35px;
+    height: 25px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 8px;
+
+    background: white;
+
+    color: #ff0033;
+
+    font-size: 14px;
+}
+
+/* =========================
+   FEATURE BOXES
+========================= */
+
+.features {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 18px;
+
+    margin-top: 40px;
+}
+
+.feature {
+
+    padding: 22px;
+
+    border-radius: 22px;
+
+    background:
+        rgba(255,255,255,.045);
+
+    border: 1px solid
+        rgba(255,255,255,.12);
+
+    backdrop-filter: blur(20px);
+
+    transition: .35s;
+}
+
+.feature:hover {
+
+    transform: translateY(-8px);
+
+    background:
+        rgba(140,50,255,.12);
+
+    border-color:
+        rgba(170,80,255,.5);
+
+    box-shadow:
+        0 0 30px
+        rgba(130,40,255,.25);
+}
+
+.feature-icon {
+
+    font-size: 28px;
+
+    margin-bottom: 12px;
+
+    filter:
+        drop-shadow(
+            0 0 10px #a43dff
+        );
+}
+
+.feature h3 {
+
+    font-size: 12px;
+
+    letter-spacing: 1px;
+
+    margin-bottom: 8px;
+}
+
+.feature p {
+
+    color: #aaa;
+
+    font-size: 10px;
+
+    line-height: 1.6;
+}
+
+/* =========================
+   GOJO QUOTE
+========================= */
+
+.quote {
+
+    margin-top: 35px;
+
+    color: #ddd;
+
+    font-size: 12px;
+
+    letter-spacing: 3px;
+
+    text-shadow:
+        0 0 15px #9140ff;
+}
+
+/* =========================
+   PARTICLES
+========================= */
+
+.particle {
+
+    position: fixed;
+
+    width: 4px;
+    height: 4px;
+
+    border-radius: 50%;
+
+    background: #b76cff;
+
+    box-shadow:
+        0 0 10px #a43cff,
+        0 0 25px #7a20ff;
+
+    pointer-events: none;
+
+    z-index: 1;
+
+    animation: particleMove
+        linear infinite;
+}
+
+@keyframes particleMove {
+
+    0% {
+
+        transform:
+            translateY(110vh)
+            translateX(0)
+            scale(.3);
+
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+
+        transform:
+            translateY(-10vh)
+            translateX(100px)
+            scale(1.5);
+
+        opacity: 0;
+    }
+}
+
+/* =========================
+   ANIME ENERGY LINES
+========================= */
+
+.energy {
+
+    position: fixed;
+
+    width: 2px;
+    height: 200px;
+
+    background:
+        linear-gradient(
+            transparent,
+            #9d3cff,
+            transparent
+        );
+
+    opacity: .35;
+
+    filter:
+        drop-shadow(
+            0 0 10px #8b2cff
+        );
+
+    animation: energyMove 5s infinite;
+}
+
+.energy:nth-child(1) {
+    left: 15%;
+}
+
+.energy:nth-child(2) {
+    left: 80%;
+    animation-delay: 2s;
+}
+
+@keyframes energyMove {
+
+    0% {
+        top: 100%;
+        transform: rotate(20deg);
+    }
+
+    100% {
+        top: -300px;
+        transform: rotate(20deg);
+    }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width: 700px) {
+
+    .navbar {
+        top: 10px;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .logo {
+        font-size: 14px;
+    }
+
+    .hero {
+        padding-top: 100px;
+    }
+
+    .glass-card {
+        padding: 45px 20px;
+        border-radius: 28px;
+    }
+
+    h1 {
+        font-size: 55px;
+        letter-spacing: -3px;
+    }
+
+    .description {
+        font-size: 11px;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    .youtube {
+        width: 100%;
+        justify-content: center;
+        font-size: 12px;
+        padding: 17px 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Energy animations -->
+<div class="energy"></div>
+<div class="energy"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+
+    <div class="logo">
+        PASAN <span>GAMING OFC</span>
+    </div>
+
+    <div class="nav-links">
+
+        <a href="#">HOME</a>
+
+        <a href="#features">VIDEOS</a>
+
+        <a href="#features">SHORTS</a>
+
+        <a href="#about">ABOUT</a>
+
+    </div>
+
+    <a
+        class="yt-nav"
+        href="https://youtube.com/@pasangamingofc"
+        target="_blank">
+
+        ▶ YOUTUBE
+
+    </a>
+
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="glass-card">
+
+        <div class="welcome">
+            WELCOME TO
+        </div>
+
+        <h1>
+
+            PASAN
+
+            <span class="gaming">
+                GAMING OFC
+            </span>
+
+        </h1>
+
+        <p class="description">
+
+            🎮 GAMING • ANIME • GAMEPLAY • ENTERTAINMENT
+
+            <br>
+
+            ENTER THE INFINITE WORLD OF
+            PASAN GAMING.
+
+        </p>
+
+
+        <!-- YOUTUBE -->
+
+        <a
+            class="youtube"
+            href="https://youtube.com/@pasangamingofc"
+            target="_blank">
+
+            <span class="youtube-icon">
+                ▶
+            </span>
+
+            ENTER MY YOUTUBE CHANNEL
+
+        </a>
+
+
+        <!-- FEATURES -->
+
+        <div
+            class="features"
+            id="features">
+
+            <div class="feature">
+
+                <div class="feature-icon">
+                    ⚡
+                </div>
+
+                <h3>
+                    EPIC GAMING
+                </h3>
+
+                <p>
+                    Gaming videos,
+                    highlights and
+                    insane moments.
+                </p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <div class="feature-icon">
+                    ⚔️
+                </div>
+
+                <h3>
+                    ANIME VIBES
+                </h3>
+
+                <p>
+                    Anime inspired
+                    visuals and
+                    powerful energy.
+                </p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <div class="feature-icon">
+                    🔥
+                </div>
+
+                <h3>
+                    NO LIMITS
+                </h3>
+
+                <p>
+                    Level up your
+                    gaming world
+                    with Pasan.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="quote">
+            "I'LL WIN." — GOJO
+        </div>
+
+    </div>
+
+</section>
+
+
+<script>
+
+/* =========================
+   PARTICLE SYSTEM
+========================= */
+
+const particleCount = 70;
+
+for (
+    let i = 0;
+    i < particleCount;
+    i++
+) {
+
+    const particle =
+        document.createElement("div");
+
+    particle.className =
+        "particle";
+
+    particle.style.left =
+        Math.random() * 100 + "vw";
+
+    particle.style.animationDuration =
+        (4 + Math.random() * 8) + "s";
+
+    particle.style.animationDelay =
+        Math.random() * 8 + "s";
+
+    particle.style.opacity =
+        Math.random();
+
+    document.body.appendChild(
+        particle
+    );
+}
+
+
+/* =========================
+   MOUSE PARALLAX
+========================= */
+
+const card =
+    document.querySelector(
+        ".glass-card"
+    );
+
+document.addEventListener(
+    "mousemove",
+    (e) => {
+
+        const x =
+            (window.innerWidth / 2 - e.clientX)
+            / 40;
+
+        const y =
+            (window.innerHeight / 2 - e.clientY)
+            / 40;
+
+        card.style.transform =
+            `rotateY(${x * -0.15}deg)
+             rotateX(${y * 0.15}deg)
+             translateY(-5px)`;
+
+    }
+);
+
+document.addEventListener(
+    "mouseleave",
+    () => {
+
+        card.style.transform =
+            "";
+
+    }
+);
+
+
+/* =========================
+   BUTTON RIPPLE
+========================= */
+
+const button =
+    document.querySelector(
+        ".youtube"
+    );
+
+button.addEventListener(
+    "click",
+    () => {
+
+        button.style.boxShadow =
+            "0 0 30px #fff, 0 0 100px #8b2cff";
+
+    }
+);
+
+</script>
+
+</body>
+</html>
